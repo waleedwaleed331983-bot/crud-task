@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="Css/all.min.css">
+    <link rel="stylesheet" href="Css/bootstrap.min.css">
+    <link rel="stylesheet" href="Css/style.css">
+</head>
+
+<body>
+    <h1 class="text-center text-primary mt-2 mb-4">Product Management System</h1>
+    <div class="container">
+        <div class="row">
+            <div class="form-floating mb-3">
+                <input oninput="validateProductInputs(this)" type="text" class="form-control" id="ProductName" placeholder="name@example.com">
+                <label for="ProductName">Product Name</label>
+            </div>
+            <div class="form-floating mb-3">
+                <input oninput="validateProductInputs(this)" type="number" class="form-control" id="ProductPrice" placeholder="123">
+                <label for="ProductPrice">ProductPrice</label>
+            </div>
+            <div class="form-floating mb-3">
+                <input oninput="validateProductInputs(this)" type="text" class="form-control" id="ProductCategory" placeholder="name@example.com">
+                <label for="ProductCategory">Product Category</label>
+            </div>
+            <div class="form-floating">
+                <textarea oninput="validateProductInputs(this)" class="form-control mb-3" placeholder="Leave a comment here"
+                    id="ProductDescription"></textarea>
+                <label for="ProductDescription">Product Description</label>
+            </div>
+            <div class="form-floating mb-3">
+                <input type="file" class="form-control" accept="Image/*" id="ProductImage"
+                    placeholder="name@example.com">
+                <label for="ProductImage">Product Image</label>
+            </div>
+
+        </div>
+        <button disabled id="addBtn" class="btn btn-primary text-white d-block ms-auto mt-3" onclick="addProduct()">Add</button>
+        <button id="updateBtn" class="btn btn-success text-white d-block ms-auto mt-3 d-none "
+            onclick="updateProducts()">Update</button>
+    </div>
+
+
+    <div class="container">
+
+        <div class="form-floating my-3">
+            <input oninput="searchProducts(this.value)" type="search" class="form-control" id="ProductSearch" placeholder="name@example.com">
+            <label for="ProductSearch">Search Product Name ...</label>
+        </div>
+        <table class="table text-center">
+            <thead>
+                <tr>
+                    <th scope="col">No.</th>
+                    <th scope="col">Image</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="myBody">
+
+
+            </tbody>
+        </table>
+    </div>
+
+
+    <script src="JS/bootstrap.bundle.min.js"></script>
+    <script src="JS/index.js"></script>
+</body>
+
+</html>
